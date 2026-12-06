@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لبنات التحكم في سكراتش</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ff;--card:#fff;--tx:#2b2540;--mut:#6b6485;--or:#ffab19;--bl:#4c97ff;--pu:#9966ff;--pk:#cf63cf;--ye:#ffbf00;--gr:#59c059;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15122a;--card:#241f40;--tx:#f3f0ff;--mut:#b4acd6}}
+:root[data-theme="dark"]{--bg:#15122a;--card:#241f40;--tx:#f3f0ff;--mut:#b4acd6}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,"Segoe UI",sans-serif}
+#bg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#bg i{position:absolute;border-radius:10px;opacity:.22;animation:fl linear infinite}
+@keyframes fl{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-20vh) rotate(360deg)}}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);right:0;height:6px;background:linear-gradient(90deg,var(--pu),var(--bl),var(--or));width:0;transition:width .5s;z-index:5}
+.s{position:absolute;inset:0;padding:28px 6vw 90px;overflow-y:auto;opacity:0;pointer-events:none;transform:translateX(-70px) scale(.97);transition:.6s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.s.on{opacity:1;pointer-events:auto;transform:none}
+.s>*{max-width:1100px;width:100%;margin-inline:auto}
+h1{font-size:clamp(30px,5.5vw,60px);font-weight:900;line-height:1.3}
+h2{font-size:clamp(24px,3.6vw,40px);font-weight:900;display:flex;align-items:center;gap:12px}
+h2 b{width:14px;height:40px;border-radius:7px;background:var(--c,var(--or))}
+p,li{font-size:clamp(15px,1.9vw,21px);line-height:1.8}
+.mut{color:var(--mut)}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.c{background:var(--card);border-radius:20px;padding:18px 20px;border-top:7px solid var(--c,var(--or));box-shadow:0 8px 24px rgba(80,60,160,.13);transition:transform .3s}
+.c:hover{transform:translateY(-8px) rotate(-1deg)}
+.c h3{font-size:20px;margin-bottom:6px}
+.blk{display:inline-block;color:#fff;font-weight:700;padding:8px 16px;border-radius:10px;box-shadow:0 4px 0 rgba(0,0,0,.2);font-size:clamp(14px,1.7vw,18px)}
+.or{background:var(--or)}.bl{background:var(--bl)}.pu{background:var(--pu)}.pk{background:var(--pk)}.ye{background:var(--ye);color:#3a2a00}
+.s.on .a{animation:in .7s both;animation-delay:calc(var(--d,0)*.12s)}
+@keyframes in{from{opacity:0;transform:translateY(40px) scale(.9)}to{opacity:1;transform:none}}
+.cat{font-size:clamp(70px,13vw,140px);display:inline-block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-22px) rotate(8deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{padding:12px 22px;border-radius:40px;color:#fff;font-weight:900;font-size:clamp(16px,2.2vw,24px);cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.2);transition:.2s}
+.chip:hover{transform:scale(1.12) rotate(-4deg)}
+.btn{font:inherit;font-weight:900;border:0;border-radius:40px;padding:10px 24px;color:#fff;background:var(--or);cursor:pointer;box-shadow:0 5px 0 #c98200;transition:.15s;font-size:17px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c98200}
+.btn.alt{background:var(--bl);box-shadow:0 5px 0 #2f6fcc}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow .blk{opacity:.45;transition:.3s}.flow .blk.lit{opacity:1;transform:scale(1.12);box-shadow:0 0 0 4px var(--ye),0 4px 0 rgba(0,0,0,.2)}
+.stage{position:relative;height:120px;border-radius:18px;background:var(--card);border:2px dashed var(--mut);overflow:hidden}
+#sp{position:absolute;font-size:48px;transition:all .8s cubic-bezier(.5,1.6,.5,1);right:10px;bottom:10px}
+#say{position:absolute;background:#fff;color:#222;border:2px solid #999;border-radius:16px;padding:2px 12px;font-weight:700;opacity:0;transition:.3s;right:90px;top:10px}
+.out{min-height:44px;border-radius:14px;padding:8px 14px;background:rgba(153,102,255,.15);font-weight:700;transition:.3s}
+.pop{animation:pop .5s}@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}}
+.pills{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.pills span{background:var(--pu);color:#fff;border-radius:20px;padding:4px 14px;font-weight:700;animation:pop .5s both}
+.ship{display:block;font-size:44px;animation:sail 3s linear infinite}
+@keyframes sail{from{transform:translateX(100%)}to{transform:translateX(-1000%)}}
+.road{overflow:hidden;background:rgba(76,151,255,.15);border-radius:14px;height:60px}
+.credit{display:flex;gap:14px;flex-wrap:wrap}
+.credit .c{flex:1;min-width:230px;text-align:center}
+.conf{position:fixed;top:-20px;width:10px;height:14px;animation:cf linear forwards;z-index:9;pointer-events:none}
+@keyframes cf{to{transform:translateY(110vh) rotate(720deg)}}
+#nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;background:var(--card);padding:8px 16px;border-radius:40px;box-shadow:0 8px 24px rgba(80,60,160,.25);z-index:6}
+#nav button{font:inherit;font-weight:900;border:0;border-radius:50%;width:42px;height:42px;background:var(--pu);color:#fff;cursor:pointer;font-size:18px}
+#nav button:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="bg"></div>
+
+<section class="s on" style="--c:var(--or)">
+ <div class="a" style="--d:0;text-align:center"><span class="cat">🐱</span></div>
+ <h1 class="a" style="--d:1;text-align:center">بَنَاتُ التَّحَكُّمِ في بَرْمَجِيَّةِ سْكْرَاتْشْ<br><span class="mut" style="font-size:.5em">(Control Blocks in Scratch)</span></h1>
+ <p class="a" style="--d:2;text-align:center">بناء برامج تفاعلية ذكية بالتتابع والشروط والتكرار</p>
+ <div class="g a" style="--d:3"><div class="c" style="--c:var(--ye)">⏱️ عدّاد زمن</div><div class="c" style="--c:var(--bl)">🎚️ مستويات</div><div class="c" style="--c:var(--pu)">🧭 دلائل موجّهة</div><div class="c" style="--c:var(--pk)">💬 رسائل مخصصة</div><div class="c" style="--c:var(--or)">🌟 صفحة مثالك وموقع منظّم</div></div>
+ <p class="a mut" style="--d:4;text-align:center">لعبة تفاعلية محسّنة هي منتج التعلّم</p>
+</section>
+
+<section class="s" style="--c:var(--pu)">
+ <h2 class="a"><b></b>الفكرة الرئيسية ونتاجات التعلّم</h2>
+ <p class="a" style="--d:1">تصميم برامج تتبع تسلسلاً منطقياً للأوامر والأحداث عبر استكشاف التتابع، والعبارات الشرطية، والتكرار، وفحص صحة البرامج وتصحيح الأخطاء لتطوير التفكير المنطقي وحل المشكلات.</p>
+ <div class="g">
+  <div class="c a" style="--d:2;--c:var(--bl)"><h3>🧱 لبنات متسلسلة</h3>استخدام لبنات Scratch لإضافة جمل برمجية بسيطة ومتسلسلة.</div>
+  <div class="c a" style="--d:3;--c:var(--or)"><h3>❓ حدث أو شرط</h3>إضافة جمل تُنفّذ بناءً على حدث محدد أو تحقق شرط محدد.</div>
+  <div class="c a" style="--d:4;--c:var(--pu)"><h3>🔁 عدد المرات</h3>إضافة جمل تتكرر لعدد محدود أو غير محدود من المرات.</div>
+ </div>
+</section>
+
+<section class="s" style="--c:var(--bl)">
+ <h2 class="a"><b></b>المصطلحات والمفاهيم الأساسية</h2>
+ <p class="a mut" style="--d:1">مرّر المؤشر على كل مصطلح أو اضغط عليه.</p>
+ <div class="chips a" style="--d:2">
+  <span class="chip bl" tabindex="0">التتابع (Sequence)</span><span class="chip or" tabindex="0">الشروط (Conditions)</span><span class="chip pu" tabindex="0">العبارات الشرطية (Conditions Statements)</span><span class="chip pk" tabindex="0">التكرار (Loop)</span><span class="chip ye" tabindex="0">التحكّم (Control)</span>
+ </div>
+ <div class="out a" id="tip" style="--d:3">اضغط على مصطلح لتظهر فكرته المختصرة هنا ✨</div>
+</section>
+
+<section class="s" style="--c:var(--bl)">
+ <h2 class="a"><b></b>أولاً: التتابع (Sequence)</h2>
+ <p class="a" style="--d:1">ترتيب الأوامر بحيث تُنفّذ واحدة تلو الأخرى بترتيب منطقي، مثل تنقّل المراحل في لعبة أو سرد قصة تدريجياً.</p>
+ <div class="flow a" style="--d:2" id="fl"><span class="blk ye">عند النقر على العلم 🚩</span>◀<span class="blk pu">قل «السلام عليكم»</span>◀<span class="blk bl">انتقل لموضع عشوائي</span>◀<span class="blk pk">شغّل صوت ocean wave حتى النهاية</span></div>
+ <div class="stage a" style="--d:3"><span id="say">السلام عليكم</span><span id="sp">🐠</span></div>
+ <div><button class="btn alt" id="go">🚩 شغّل البرنامج</button></div>
+ <div class="c a" style="--d:4"><b>نشاط تطبيقي:</b> كائن يظهر ويلقي التحية، وينتقل لموقع محدد مع رسالة ترحيب ورسالة «لنبدأ اللعبة» وموسيقى تحفيزية، ثم مشاركة لقطة شاشة وتدوين التغذية الراجعة.</div>
+</section>
+
+<section class="s" style="--c:var(--or)">
+ <h2 class="a"><b></b>ثانياً: الجمل الشرطية (Conditions Statements)</h2>
+ <p class="a" style="--d:1">تضيف التفاعل للبرنامج: تُنفَّذ أوامر عند تحقق الشرط أو عند عدم تحققه. لبناتها: <span class="blk or">انتظر حتى</span> <span class="blk or">كرّر حتى</span> <span class="blk or">إذا</span> <span class="blk or">إذا … وإلا…</span></p>
+ <div class="g">
+  <div class="c a" style="--d:2"><h3>⏸️ انتظر حتى</h3>إيقاف مؤقت حتى يتحقق الشرط لتنفيذ حدث واحد فقط، مثل تلامس السمكة ثم قول «آآآخ!» لثانية.</div>
+  <div class="c a" style="--d:3;--c:var(--pu)"><h3>🔄 كرّر حتى</h3>تكرار إجراء باستمرار حتى يتحقق شرط محدد، وهي مثالية للأفعال المتكررة أثناء الانتظار.</div>
+  <div class="c a" style="--d:4;--c:var(--bl)"><h3>✅ إذا / إذا … وإلا…</h3>«إذا» تنفّذ عند التحقق فقط. أما «إذا … وإلا…» فلكل حالة مجموعة أوامر.</div>
+ </div>
+ <div class="c a" style="--d:5"><b>جرّب:</b> هل لامس الكائن الكرة؟
+  <button class="btn" data-t="1">نعم</button> <button class="btn alt" data-t="0">لا</button>
+  <div class="out" id="o1" style="margin-top:8px">إذا: —</div><div class="out" id="o2" style="margin-top:8px">إذا … وإلا: —</div></div>
+ <p class="a mut" style="--d:6">نشاط المتاهة: التحكم بالكائن بمفاتيح الأسهم، وتحريك الكرة 50 خطوة عند الملامسة، ومناقشة التحديات مع الزملاء.</p>
+</section>
+
+<section class="s" style="--c:var(--pk)">
+ <h2 class="a"><b></b>ثالثاً: التكرار (Loop)</h2>
+ <p class="a" style="--d:1">بدل كتابة «مرحباً» 5 أو 100 مرة يدوياً، يقلّل التكرار عدد الأوامر ويجعل البرنامج أكثر فعالية وأسهل تعديلاً.</p>
+ <div class="g">
+  <div class="c a" style="--d:2"><h3>كرّر حتى</h3>تكرار الأوامر حتى يتحقق شرط معين.</div>
+  <div class="c a" style="--d:3;--c:var(--bl)"><h3>كرّر [ ] مرّة</h3>تكرار الأوامر لعدد محدد من المرات.</div>
+  <div class="c a" style="--d:4;--c:var(--pu)"><h3>كرّر باستمرار</h3>تنفيذ الأوامر بلا نهاية، لإبقاء اللعبة تعمل أو تحريك سفينة بلا توقف.</div>
+ </div>
+ <div class="c a" style="--d:5"><button class="btn" id="rp">كرّر 5 مرات</button><div class="pills" id="pl" style="margin-top:10px"></div>
+  <div class="road" style="margin-top:10px"><span class="ship">🚢</span></div></div>
+</section>
+
+<section class="s" style="--c:var(--gr)">
+ <h2 class="a"><b></b>الخاتمة والتلخيص</h2>
+ <div class="flow a" style="--d:1"><span class="blk bl" style="opacity:1">التتابع</span>＋<span class="blk or" style="opacity:1">الشروط</span>＋<span class="blk pu" style="opacity:1">التكرار</span>＝<span class="blk ye" style="opacity:1">ألعاب وتطبيقات تفاعلية متكاملة 🎮</span></div>
+ <p class="a" style="--d:2">هذه الأدوات الثلاث هي الأساس لبناء ألعاب وتطبيقات تفاعلية متكاملة في Scratch.</p>
+ <div class="credit a" style="--d:3"><div class="c" style="--c:var(--pk)">👩‍🎓 إعداد الطالبة<br><b style="font-size:1.3em">نسرين إياد الجعافرة</b></div><div class="c" style="--c:var(--bl)">👩‍🏫 إشراف المعلمة<br><b style="font-size:1.3em">دينا القراقع</b></div></div>
+ <p class="a" style="--d:4;text-align:center;font-weight:900">شكراً لحسن استماعكم 🌟</p>
+</section>
+
+<div id="nav"><button id="nx" aria-label="التالي">‹</button><span id="ct">1 / 7</span><button id="pv" aria-label="السابق">›</button></div>
+
+<script>
+const S=[...document.querySelectorAll('.s')],N=S.length;let i=0;
+const cols=['#ffab19','#4c97ff','#9966ff','#cf63cf','#ffbf00'];
+const bg=document.getElementById('bg');
+function show(n){i=Math.max(0,Math.min(N-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));
+ document.getElementById('bar').style.width=((i+1)/N*100)+'%';document.getElementById('ct').textContent=(i+1)+' / '+N;
+ S[i].scrollTop=0;if(i===N-1)confetti()}
+function confetti(){for(let k=0;k<50;k++){const c=document.createElement('span');c.className='conf';c.style.cssText=`right:${Math.random()*100}%;background:${cols[k%5]};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s`;document.body.appendChild(c);setTimeout(()=>c.remove(),5500)}}
+document.getElementById('nx').onclick=()=>show(i+1);document.getElementById('pv').onclick=()=>show(i-1);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='PageDown')show(i+1);if(e.key==='ArrowRight'||e.key==='PageUp')show(i-1)});
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70)show(d<0?i+1:i-1)},{passive:true});
+const tips={0:'ترتيب الأوامر لتُنفّذ واحدة تلو الأخرى.',1:'حالة يتحقق منها البرنامج: صحيحة أو خاطئة.',2:'أوامر تُنفّذ عند تحقق الشرط أو عدمه.',3:'إعادة تنفيذ الأوامر بدل كتابتها يدوياً.',4:'فئة اللبنات التي تتحكم بمسار تنفيذ البرنامج.'};
+document.querySelectorAll('.chip').forEach((c,k)=>{const f=()=>{const t=document.getElementById('tip');t.textContent=tips[k];t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')};c.onclick=f;c.onkeydown=e=>{if(e.key==='Enter')f()}});
+document.getElementById('go').onclick=()=>{const b=document.querySelectorAll('#fl .blk'),sp=document.getElementById('sp'),sy=document.getElementById('say');
+ sy.style.opacity=0;b.forEach(x=>x.classList.remove('lit'));
+ b.forEach((x,k)=>setTimeout(()=>{b.forEach(y=>y.classList.remove('lit'));x.classList.add('lit');
+  if(k===1)sy.style.opacity=1;
+  if(k===2){sy.style.opacity=0;sp.style.right=(10+Math.random()*70)+'%';sp.style.bottom=(Math.random()*60)+'px'}
+  if(k===3)sp.animate([{transform:'rotate(0)'},{transform:'rotate(360deg) scale(1.3)'},{transform:'rotate(0)'}],{duration:900})},k*900))};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const y=b.dataset.t==='1';
+ const a=document.getElementById('o1'),c=document.getElementById('o2');
+ a.textContent='إذا: '+(y?'تحرّك الكرة 50 خطوة ⚽':'لا يحدث شيء');c.textContent='إذا … وإلا: '+(y?'تحرّك الكرة 50 خطوة ⚽':'تعود الكرة لمكانها 🔙');
+ [a,c].forEach(e=>{e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')})});
+document.getElementById('rp').onclick=()=>{const p=document.getElementById('pl');p.innerHTML='';for(let k=1;k<=5;k++)setTimeout(()=>{const s=document.createElement('span');s.textContent='مرحباً! '+k;p.appendChild(s)},k*350)};
+</script>
+</body>
+</html>
